@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรโมตสินค้าสุดเจ๋งของคุณ | Product Landing Page</title>
+    <style>
+        /* รีเซ็ตค่าพื้นฐาน */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Prompt';
+        }
+
+        :root {
+            --primary-color: #ff4757; /* สีหลัก (ปุ่ม, จุดเด่น) */
+            --secondary-color: #2f3542; /* สีข้อความหลัก */
+            --bg-light: #f1f2f6; /* สีพื้นหลังเนื้อหา */
+            --white: #ffffff;
+        }
+
+        body {
+            color: var(--secondary-color);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        /* ส่วนหัว (Header) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* ส่วนฮีโร่ (Hero Section / แบนเนอร์หลัก) */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 8%;
+            background: linear-gradient(to right, #ffffff, #ffebee);
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 50px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #1e272e;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #57606f;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+            transition: 0.3s transform, 0.3s box-shadow;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.6);
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* สามารถเปลี่ยน URL รูปภาพสินค้าของคุณตรงนี้ */
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            transform: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+        }
+
+        /* ส่วนจุดเด่นสินค้า (Features) */
+        .features {
+            padding: 80px 8%;
+            text-align: center;
+            background-color: var(--bg-light);
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-box {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .feature-box h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* ส่วนรีวิวจากลูกค้า (Testimonials) */
+        .testimonials {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .review-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .review-card {
+            background: #fff;
+            border: 1px solid #e1e1e1;
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 350px;
+            text-align: left;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .reviewer-name {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* ส่วนท้าย (Footer) */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 14px;
+        }
+
+        /* การรองรับหน้าจอมือถือ (Responsive Design) */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px;
+            }
+            .nav-links {
+                margin-top: 15px;
+            }
+            .nav-links li {
+                margin: 0 10px;
+            }
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 40px 5%;
+            }
+            .hero-content {
+                padding-right: 0;
+                margin-top: 30px;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ส่วนหัว/เมนู -->
+    <header>
+        <div class="logo">บีลักกี้</div>
+        <ul class="nav-links">
+            <li><a href="#features">คุณสมบัติ</a></li>
+            <li><a href="#testimonials">รีวิวจากลูกค้า</a></li>
+            <li><a href="#cta-section">สั่งซื้อเลย</a></li>
+        </ul>
+    </header>
+
+    <!-- ส่วนโปรโมตหลัก (Hero) -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ครบจบเรื่องเครื่องต้มก๋วยเตี๋ยวและเครื่องเทศ</h1>
+            <p>เคยสงสัยไหมครับ? ทำไมน้ำซุปก๋วยเตี๋ยวตามร้านดังๆ ถึงได้หอมเตะจมูกโชยมาแต่ไกล แถมรสชาติยังเข้มข้นกลมกล่อมแบบไม่ต้องปรุงเพิ่ม... ความลับทั้งหมดนั้นไม่ได้อยู่ที่ผงชูรส แต่อยู่ที่ "เครื่องเทศคัดเกรด" ชุดนี้ครับ!
+
+เราจับคู่ความอร่อยมาให้คุณแล้วในชุดเดียว ทั้งอบเชยแท้ก้านโต โป๊ยกั้กหอมๆ เม็ดผักชี คั่วจนได้ที่ และสมุนไพรสูตรลับเฉพาะของทางร้าน ที่จะเปลี่ยนน้ำต้มกระดูกธรรมดา ให้กลายเป็นน้ำซุปก๋วยเตี๋ยวระดับภัตตาคาร</p>
+            <a href="#cta-section" class="btn-cta">สั่งซื้อตอนนี้</a>
+        </div>
+        <div class="hero-image">
+            <!-- ใส่ลิงก์รูปภาพสินค้าของคุณที่แทนที่ placeholder ด้านล่างนี้ -->
+            <img src="http://paloegg.blogspot.com/2018/01/blog-post_37.html" alt="รูปภาพสินค้า">
+        </div>
+    </section>
+
+    <!-- ส่วนจุดเด่นสินค้า (Features) -->
+    <section id="features" class="features">
+        <h2 class="section-title">ทำไมต้องเลือกสินค้าของเรา?</h2>
+        <div class="feature-grid">
+            <div class="feature-box">
+                <div class="feature-icon">✨</div>
+                <h3>คุณภาพระดับพรีเมียม</h3>
+                <p>ใช้วัสดุที่ดีที่สุด และผ่านรับรองจากลูกค้ามากมาย</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">⚡</div>
+                <h3>ใช้งานง่าย สะดวกรวดเร็ว</h3>
+                <p>ออกแบบมาให้เหมาะกับทุกคน ตอบโจทย์ไลฟ์สไตล์คนยุคใหม่</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">🛡️</div>
+                <h3>รับประกันความพึงพอใจ</h3>
+                <p>รับประกันความหอมของสมุนไพรเข้มข้น</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนรีวิวจากลูกค้า (Testimonials) -->
+    <section id="testimonials" class="testimonials">
+        <h2 class="section-title">เสียงตอบรับจากผู้ใช้จริง</h2>
+        <div class="review-container">
+            <div class="review-card">
+                <p class="review-text">"กลิ่นหอมมาก น้ำซุปเข้มข้น แนะนำเลยคุ้มค่าแน่นอน"</p>
+                <p class="reviewer-name">- เจ้เล็กตลาดใหญ่ </p>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"ส่งไวมาก แพ็คของมาดี สินค้าตรงปกตามที่โฆษณาเป๊ะ ลูกค้ามากครับ"</p>
+                <p class="reviewer-name">- คุณบีของชำ </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนปิดท้ายกระตุ้นการขาย (Call to Action) -->
+    <section id="cta-section" style="padding: 80px 8%; text-align: center; background: #ffebee;">
+        <h2 style="font-size: 36px; margin-bottom: 20px;"> ครบเครื่องเรื่องน้ำซุปจบในหม้อเดียว!</h2>
+        <p style="font-size: 18px; margin-bottom: 30px; color: #57606f;">ติดต่อสั่งซื้อและสอบถาม โทร : 064-681-9158 คุณบี</p>
+        <a href="https://line.me" target="_blank" class="btn-cta">สั่งซื้อผ่าน เพจFacebook / ช่องทางติดต่อ</a>
+    </section>
+
+    <!-- ส่วนท้ายเว็บ -->
+    <footer>
+        <p>&copy; 2026 BrandName. All Rights Reserved. | นโยบายความเป็นส่วนตัว</p>
+    </footer>
+
+</body>
+</html>
